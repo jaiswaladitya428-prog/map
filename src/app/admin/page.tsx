@@ -130,10 +130,12 @@ export default function AdminImportPage() {
       <main className="mx-auto max-w-4xl space-y-5 px-4 py-6 sm:px-6">
         <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm space-y-4">
           <p className="text-xs leading-relaxed text-slate-600">
-            Import official GIDA Sector 28 plot registers, verified workshops, factories, or
-            warehouses. Every row requires a valid <code className="font-mono">source_url</code> and{" "}
-            <code className="font-mono">verification_status</code>. Missing numbers stay blank
-            (never converted to zero). Local dev passcode defaults to{" "}
+            <strong>Read-only deployment:</strong> Validate CSV files and check for duplicates
+            against the indexed GIDA sectors below. Every row requires a valid{" "}
+            <code className="font-mono">source_url</code> and{" "}
+            <code className="font-mono">verification_status</code>. Saving new rows online is
+            disabled in static read-only mode (update <code className="font-mono">src/db/gida-data.json</code>{" "}
+            in GitHub or connect a hosted DB). Local dev passcode defaults to{" "}
             <code className="font-mono">gida-admin-dev</code> (configure via{" "}
             <code className="font-mono">ADMIN_PASSCODE</code>).
           </p>
@@ -195,11 +197,11 @@ export default function AdminImportPage() {
             </button>
             <button
               type="button"
-              disabled={busy || !csvText.trim()}
-              onClick={() => runImport("commit")}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-4 py-2 text-xs font-medium text-white hover:bg-slate-800 disabled:opacity-50"
+              disabled
+              title="Read-only deployment: commit disabled"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-slate-300 px-4 py-2 text-xs font-medium text-slate-600 cursor-not-allowed"
             >
-              <Upload className="h-3.5 w-3.5" /> Commit Valid Rows
+              <Upload className="h-3.5 w-3.5" /> Commit Disabled (Read-Only)
             </button>
           </div>
 
